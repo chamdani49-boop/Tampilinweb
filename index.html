@@ -11,6 +11,7 @@
 <meta name="description" content="Tampilin membuat website personal untuk konsultan dan marketing: profil, katalog produk, dan tombol WhatsApp dalam satu link.">
 <meta property="og:title" content="Tampilin: Website Personal Branding">
 <meta property="og:description" content="Profil, produk, promo, dan WhatsApp-mu dalam satu link.">
+<link rel="preload" as="image" href="img/hero-orang.png" fetchpriority="high">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -304,7 +305,7 @@ footer{padding:22px 0}
 <div class="wrap">
 <nav><b>✦ tampilin</b><a href="#karya">Karya</a><a href="#harga">Harga</a><a href="#template">Template</a><a href="#tanya">Tanya jawab</a><a class="btn wa" data-paket="">Pesan sekarang</a></nav>
 
-<section class="hero" id="beranda">
+<section class="hero ada-orang" id="beranda">
 <div>
 <a class="kilat" href="#harga">⚡ Pesan hari ini, besok sudah tayang</a>
 <h1>Bangun namamu, jadi pilihan pertama pelanggan</h1>
@@ -312,6 +313,7 @@ footer{padding:22px 0}
 <div class="row"><a class="btn wa">Konsultasi gratis →</a><a class="btn ghost" href="#harga">Lihat paket</a></div>
 </div>
 <div class="stage">
+<img class="orang" src="img/hero-orang.png" alt="" aria-hidden="true" width="864" height="1152" fetchpriority="high" decoding="async" onerror="this.closest('.hero').classList.remove('ada-orang');this.remove()">
 <div class="phone">
 <div class="live-bar" aria-hidden="true"><i></i><span>namamu.com</span></div>
 <div class="live-view" id="live" aria-hidden="true">
@@ -513,11 +515,6 @@ function karya(d){
   box.closest("section").hidden=!box.children.length;
 }
 live();
-{
-  const o=new Image();o.className="orang";o.alt="";o.setAttribute("aria-hidden","true");o.decoding="async";
-  o.onload=()=>{const st=document.querySelector(".stage");st.prepend(o);st.closest(".hero").classList.add("ada-orang")};
-  o.src="img/hero-orang.png";
-}
 if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 let pasang;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();pasang=e;document.getElementById("pasang").hidden=false});
