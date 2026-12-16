@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Contoh template | Tampilin</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:400 15px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;background:var(--b);color:var(--t);max-width:480px;margin:auto;min-height:100vh;padding-bottom:110px}
+a{color:inherit;text-decoration:none}
+.demo{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;background:#03140f;color:#b4d6c9;font-size:.75rem}
+.demo a{background:linear-gradient(100deg,#10b981,#bef264);color:#032017;font-weight:800;padding:5px 12px;border-radius:99px}
+.cover{background:linear-gradient(150deg,var(--a),var(--a2));color:#fff;padding:34px 20px 70px;border-radius:0 0 32px 32px;position:relative;overflow:hidden}
+.cover::after{content:attr(data-ico);position:absolute;right:-10px;bottom:-30px;font-size:9rem;opacity:.18}
+.cover small{opacity:.85;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.cover h1{font-size:2rem;line-height:1.1;margin:6px 0 8px;letter-spacing:-.02em}
+.prof{display:flex;gap:14px;align-items:center;margin:-46px 16px 0;position:relative;z-index:1;background:var(--c);border-radius:22px;padding:14px;box-shadow:0 14px 34px #0002}
+.ava{flex:none;width:58px;height:58px;border-radius:50%;background:linear-gradient(150deg,var(--a),var(--a2));color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.4rem}
+.prof b{display:block;font-size:1.05rem}.prof span{font-size:.82rem;opacity:.75}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px}
+.btn{display:block;text-align:center;padding:13px;border-radius:16px;font-weight:800;background:var(--a);color:#fff}
+.btn.o{background:none;border:2px solid var(--a);color:var(--t)}
+h2{font-size:1.15rem;margin:26px 16px 12px}
+.scroll{display:flex;gap:12px;overflow-x:auto;padding:0 16px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.prod{flex:0 0 72%;scroll-snap-align:start;background:var(--c);border-radius:22px;overflow:hidden;box-shadow:0 8px 22px #0001}
+.prod .pic{height:120px;display:grid;place-items:center;font-size:3.6rem;background:linear-gradient(150deg,var(--a),var(--a2))}
+.prod div:last-child{padding:12px 14px}.prod b{display:block}.prod span{font-size:.85rem;opacity:.75}
+.promo{margin:0 16px;padding:18px;border-radius:22px;background:var(--c);border:2px dashed var(--a)}
+.promo b{display:block;font-size:1.05rem;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 16px}
+.grid div{background:var(--c);border-radius:18px;padding:14px;font-size:.85rem}
+.grid i{display:block;font-style:normal;font-size:1.6rem}
+.ulas{margin:0 16px;background:var(--c);border-radius:22px;padding:16px}
+.ulas p{margin:6px 0}.ulas small{opacity:.7}
+.bintang{color:#f59f00;letter-spacing:2px}
+.lok{margin:0 16px;background:var(--c);border-radius:22px;padding:16px;display:flex;gap:12px;align-items:center}
+.lok i{font-style:normal;font-size:1.8rem}
+footer{text-align:center;font-size:.75rem;opacity:.6;margin:28px 0 0}
+.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));width:min(448px,100% - 32px);display:flex;align-items:center;justify-content:center;gap:8px;padding:15px;border-radius:18px;background:#25d366;color:#fff;font-weight:800;box-shadow:0 12px 30px #0004}
+</style>
+</head>
+<body>
+<div class="demo">Ini contoh template Tampilin<a id="pakai">Pakai ini</a></div>
+<header class="cover" id="cover"><small id="bidang"></small><h1 id="judul"></h1><p id="sub"></p></header>
+<div class="prof"><div class="ava" id="ava"></div><div><b id="nama"></b><span id="peran"></span></div></div>
+<div class="cta"><a class="btn wa">Chat sekarang</a><a class="btn o" href="#produk">Lihat produk</a></div>
+<h2 id="produk"></h2><div class="scroll" id="list"></div>
+<h2>Promo bulan ini</h2><div class="promo" id="promo"></div>
+<h2>Kenapa pilih saya</h2><div class="grid" id="alasan"></div>
+<h2>Kata pelanggan</h2><div class="ulas" id="ulas"></div>
+<h2>Lokasi</h2><div class="lok"><i>📍</i><div id="lok"></div></div>
+<footer>Contoh tampilan. Nama dan data di halaman ini fiktif.</footer>
+<a class="fab wa">💬 Chat lewat WhatsApp</a>
+<script>
+const T={
+otomotif:{ico:"🚗",a:"#8b4a22",a2:"#c2410c",b:"#fff4e6",c:"#ffffff",t:"#3b1f0e",bidang:"Konsultan Otomotif",nama:"Andi Pratama",peran:"Sales Executive · Jakarta Selatan",judul:"Mobil impian, cicilan yang pas",sub:"Bantu pilih unit, hitung kredit, dan atur test drive di rumah.",ph:"Pilihan unit",
+ prod:[["🚙","MPV Keluarga","Mulai Rp 270 jt"],["🚘","SUV 7 Penumpang","Mulai Rp 520 jt"],["🛻","Pikap Niaga","Mulai Rp 210 jt"]],
+ promo:["DP mulai 10%","Gratis servis 3 tahun dan bonus aksesori untuk pemesanan bulan ini."],
+ alasan:[["🧮","Simulasi kredit cepat"],["🏠","Test drive di rumah"],["📄","Urus dokumen sampai beres"],["⏱️","Respons di bawah 5 menit"]],
+ ulas:["Prosesnya cepat, Mas Andi sabar menjelaskan semua pilihan cicilan.","Rina, pembeli MPV"],lok:"Showroom Jl. Fatmawati No. 10, Jakarta Selatan"},
+properti:{ico:"🏠",a:"#d6336c",a2:"#f06595",b:"#fff0f6",c:"#ffffff",t:"#4a0d24",bidang:"Konsultan Properti",nama:"Sari Wulandari",peran:"Agen Properti · Bekasi",judul:"Temukan rumah yang pas untuk keluargamu",sub:"Rumah siap huni dan inden, KPR dibantu sampai akad.",ph:"Rumah tersedia",
+ prod:[["🏡","Tipe 36/72","Mulai Rp 450 jt"],["🏘️","Tipe 45/90","Mulai Rp 680 jt"],["🏢","Ruko 2 Lantai","Mulai Rp 1,2 M"]],
+ promo:["Free biaya KPR","Gratis BPHTB dan kanopi untuk 10 pembeli pertama."],
+ alasan:[["🗺️","Survei lokasi dijadwalkan"],["🏦","Bantu pengajuan KPR"],["📐","Denah dan brosur lengkap"],["🤝","Pendampingan sampai akad"]],
+ ulas:["Dari survei sampai akad dibantu terus. Sangat recommended.","Budi, pembeli tipe 45"],lok:"Marketing Gallery Jl. Raya Narogong Km 5, Bekasi"},
+asuransi:{ico:"🛡️",a:"#1c7ed6",a2:"#4dabf7",b:"#e7f5ff",c:"#ffffff",t:"#0b2e4f",bidang:"Konsultan Asuransi",nama:"Dewi Lestari",peran:"Financial Advisor · Bandung",judul:"Lindungi keluarga, tenang menatap masa depan",sub:"Konsultasi gratis untuk memilih perlindungan sesuai kebutuhan dan budget.",ph:"Pilihan perlindungan",
+ prod:[["❤️","Asuransi Jiwa","Mulai Rp 300 rb/bln"],["🏥","Asuransi Kesehatan","Mulai Rp 450 rb/bln"],["🎓","Dana Pendidikan","Mulai Rp 500 rb/bln"]],
+ promo:["Konsultasi gratis","Analisis kebutuhan perlindungan keluarga tanpa biaya."],
+ alasan:[["📊","Rencana sesuai budget"],["⚡","Bantu proses klaim"],["🔒","Data dijaga rahasia"],["📞","Siap dihubungi kapan saja"]],
+ ulas:["Bu Dewi bantu klaim rawat inap ayah saya sampai cair.","Fajar, nasabah kesehatan"],lok:"Kantor Jl. Asia Afrika No. 21, Bandung"},
+motor:{ico:"🏍️",a:"#b08d3c",a2:"#e0b354",b:"#1f1a12",c:"#2b241a",t:"#f8edd0",bidang:"Konsultan Motor",nama:"Budi Santoso",peran:"Sales Dealer · Surabaya",judul:"Motor baru, DP ringan, langsung jalan",sub:"Matic, sport, sampai bebek. Kredit cepat dan unit ready.",ph:"Unit ready",
+ prod:[["🛵","Matic 125cc","Mulai Rp 19 jt"],["🏍️","Sport 155cc","Mulai Rp 38 jt"],["🛞","Bebek 110cc","Mulai Rp 17 jt"]],
+ promo:["DP mulai Rp 1 jt","Gratis helm, jaket, dan servis pertama."],
+ alasan:[["✅","Approval kredit cepat"],["🚚","Antar unit ke rumah"],["🧾","STNK dan BPKB diurus"],["🔧","Servis berkala dipandu"]],
+ ulas:["Pengajuan pagi, sore motor sudah sampai rumah.","Dimas, pembeli matic"],lok:"Dealer Jl. Ahmad Yani No. 88, Surabaya"}
+};
+const id=new URLSearchParams(location.search).get("t"),d=T[id]||T.otomotif,$=x=>document.getElementById(x);
+for(const k of["a","a2","b","c","t"])document.documentElement.style.setProperty("--"+k,d[k]);
+document.title=d.bidang+" | Contoh template Tampilin";
+$("cover").dataset.ico=d.ico;
+for(const k of["bidang","judul","sub","nama","peran","lok"])$(k).textContent=d[k];
+$("ava").textContent=d.nama.split(" ").map(w=>w[0]).join("").slice(0,2);
+$("produk").textContent=d.ph;
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+d.prod.forEach(([ic,n,h])=>{const c=el("div","prod"),i=el("div");i.append(el("b",0,n),el("span",0,h));c.append(el("div","pic",ic),i);$("list").append(c)});
+$("promo").append(el("b",0,d.promo[0]),el("span",0,d.promo[1]));
+d.alasan.forEach(([ic,t])=>{const c=el("div");c.append(el("i",0,ic),t);$("alasan").append(c)});
+$("ulas").append(el("div","bintang","★★★★★"),el("p",0,"“"+d.ulas[0]+"”"),el("small",0,d.ulas[1]));
+// Tombol "Chat" di demo menuju contoh; "Pakai ini" menuju WhatsApp Tampilin
+document.querySelectorAll(".wa").forEach(a=>{a.href="#";a.onclick=e=>{e.preventDefault();alert("Ini tombol contoh. Di website aslimu, tombol ini membuka WhatsApp-mu.")}});
+fetch("data.json",{cache:"no-store"}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(x=>{
+  const no=((x&&x.wa)||"6289654619822").replace(/\D/g,"");
+  const p=$("pakai");p.target="_blank";p.rel="noopener";
+  p.href="https://wa.me/"+no+"?text="+encodeURIComponent("Halo Tampilin, saya mau buat website pakai template "+d.bidang+".");
+});
+</script>
+</body>
+</html>
