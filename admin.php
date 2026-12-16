@@ -8,7 +8,7 @@ function e($s){ return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 function pw_hash(){ $h = trim(substr(@file_get_contents(PW_FILE) ?: '', 15)); return $h !== '' ? $h : null; }
 function pw_cek($pw){ $h = pw_hash(); return $h ? password_verify($pw, $h) : hash_equals(PASSWORD_AWAL, $pw); }
 $_SESSION['csrf'] ??= bin2hex(random_bytes(16));
-$fields = ['wa'=>'Nomor WhatsApp (62…)','nama'=>'Nama di tombol chat','judul'=>'Judul utama','sub'=>'Teks pembuka','harga1'=>'Harga Mulai','harga2'=>'Harga Usaha','harga3'=>'Harga Khusus'];
+$fields = ['wa'=>'Nomor WhatsApp (62…)','nama'=>'Nama di tombol chat','judul'=>'Judul utama','sub'=>'Teks pembuka','harga1'=>'Harga Mulai','harga2'=>'Harga Profesional','harga3'=>'Harga Khusus'];
 for ($i=1;$i<=3;$i++) $fields += ["nama$i"=>"Ulasan $i: nama","bid$i"=>"Ulasan $i: bidang","isi$i"=>"Ulasan $i: isi"];
 for ($i=1;$i<=6;$i++) $fields += ["web$i"=>"Karya $i: nama website","url$i"=>"Karya $i: link (https://…)"];
 $msg = '';
