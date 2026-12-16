@@ -43,6 +43,29 @@ section{padding:84px 0}
 .live-cap{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:99px;background:#ffffff14;border:1px solid var(--line);font-size:.85rem;font-weight:600}
 .live-cap i{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:on 2s infinite}
 .live-cap b{color:#bef264}
+.float{display:flex;align-items:center;gap:8px}
+.p-ava{display:none}
+.orang{display:none}
+@media(min-width:821px){
+.hero{grid-template-columns:1fr 1.05fr;gap:20px;min-height:640px}
+.stage{min-height:620px;padding:0;justify-content:center}
+.phone{width:300px;transform:none;border:8px solid #fff;border-radius:44px;box-shadow:0 40px 100px #000a,0 0 0 1px #ffffff30;z-index:2}
+.live-bar{padding:10px 18px;font-size:.72rem}
+.cover{height:auto;min-height:200px;padding:20px;justify-content:flex-start;background:linear-gradient(160deg,var(--pa,#c2410c),var(--pb,#f59f00))}
+.p-ava{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#ffffff;color:var(--pa,#c2410c);font-size:1.3rem;margin:0 0 auto;box-shadow:0 0 0 4px #ffffff55;transition:color .6s}
+.cover span{margin-top:18px;font-size:1.9rem}
+.item{padding:14px 18px;font-size:.92rem}.item i{width:56px;height:56px;line-height:56px;border-radius:16px;font-size:1.7rem}
+.order{margin:14px 18px 22px;padding:16px;border-radius:18px;font-size:1rem}
+.float{padding:12px 18px;border-radius:18px;font-size:.95rem}
+.f1{top:70px;left:auto;right:calc(50% + 90px);z-index:3}
+.f2{display:none}
+.live-cap{position:absolute;bottom:18px;right:calc(50% - 210px);z-index:3;padding:12px 20px;font-size:.92rem;background:#ffffff1f;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.stage.ada-orang{justify-content:flex-end}
+.stage.ada-orang .phone{margin-right:0}
+.stage.ada-orang .f1{right:220px}
+.stage.ada-orang .live-cap{right:0}
+.orang{display:block;position:absolute;bottom:0;right:200px;height:600px;max-width:none;z-index:1;filter:drop-shadow(0 30px 40px #0008);-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-image:linear-gradient(#000 85%,transparent)}
+}
 .phone{width:270px;background:#fff;color:#06281d;border:9px solid #ffffff55;border-radius:42px;overflow:hidden;transform:rotate(4deg);box-shadow:0 40px 90px #10b98166}
 .cover{height:170px;background:linear-gradient(150deg,var(--pa,#10b981),var(--pb,#bef264));padding:22px 20px;color:#fff;font-weight:800;font-size:1.6rem;line-height:1.15;display:flex;flex-direction:column;justify-content:flex-end;transition:background .6s}
 .cover small{font-size:.8rem;font-weight:600;opacity:.9;margin-top:4px}
@@ -171,10 +194,11 @@ figcaption .lihat{background:none;border:1px solid var(--line);color:#fff;margin
 <div class="row"><a class="btn wa">Konsultasi gratis</a><a class="btn ghost" href="#harga">Lihat paket</a></div>
 </div>
 <div class="stage">
+<img class="orang" src="img/hero-orang.png" alt="" aria-hidden="true" onload="this.parentNode.classList.add('ada-orang')" onerror="this.remove()">
 <div class="phone">
 <div class="live-bar" aria-hidden="true"><i></i><span>namamu.com</span></div>
 <div class="live-view" id="live" aria-hidden="true">
-<div class="cover"><span id="p-nama">Andi Pratama</span><small id="p-peran">Konsultan otomotif</small></div>
+<div class="cover"><b class="p-ava" id="p-ava">AP</b><span id="p-nama">Andi Pratama</span><small id="p-peran">Konsultan otomotif</small></div>
 <div class="item"><i>🚗</i><div>Daftar unit<br><span>Lihat harga</span></div></div>
 <div class="item"><i>🧮</i><div>Simulasi kredit<br><span>Tanya cicilan</span></div></div>
 <div class="item"><i>🎁</i><div>Promo bulan ini<br><span>Cek bonusnya</span></div></div>
@@ -182,7 +206,7 @@ figcaption .lihat{background:none;border:1px solid var(--line);color:#fff;margin
 </div>
 </div>
 <a class="live-cap" id="live-cap" href="#template"><i></i><span>Desain sesuai bidangmu: <b id="p-bid">Sales mobil</b></span></a>
-<div class="float f1" aria-hidden="true">🔗 Satu link</div>
+<div class="float f1" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Satu link</div>
 <div class="float f2" aria-hidden="true">🤝 Mudah dipercaya</div>
 </div>
 </section>
@@ -311,7 +335,7 @@ function live(){
     view.classList.add("ganti");
     setTimeout(()=>{
       ph.style.cssText="--pa:"+a+";--pb:"+b+";--pc:"+c+";--pd:"+dd;
-      $("p-nama").textContent=nm;$("p-peran").textContent=peran;$("p-bid").textContent=bid;
+      $("p-nama").textContent=nm;$("p-ava").textContent=nm.split(" ").map(w=>w[0]).join("");$("p-peran").textContent=peran;$("p-bid").textContent=bid;
       $("p-order").textContent="Chat "+nm.split(" ")[0]+" di WhatsApp";
       view.querySelectorAll(".item").forEach((el,k)=>{el.querySelector("i").textContent=it[k][0];el.querySelector("div").firstChild.textContent=it[k][1];el.querySelector("span").textContent=it[k][2]});
       view.classList.remove("ganti");
