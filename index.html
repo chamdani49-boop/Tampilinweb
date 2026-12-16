@@ -106,6 +106,14 @@ figcaption a{background:var(--g);color:#032017;padding:6px 12px;border-radius:99
 .fab-c{display:flex;align-items:center;gap:5px;color:#25d366;font-weight:800;font-size:.95rem}
 .fab svg{width:17px;height:17px;flex:none}
 nav{min-height:58px}
+.lead{color:var(--mute);text-align:center;max-width:56ch;margin:-20px auto 28px;font-size:1.05rem}
+.langkah{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.langkah b{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--g);color:#032017;font-weight:800;margin-bottom:12px}
+.langkah p{margin-top:6px}
+.milik{display:flex;gap:24px;align-items:center;margin:10px 0 0;padding:28px;border-radius:30px;background:linear-gradient(135deg,#10b98140,#bef26420);border:1px solid #bef26466}
+.milik .angka{flex:none;font-size:clamp(2.8rem,8vw,4.2rem);font-weight:800;line-height:1;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.milik h3{font-size:1.4rem;margin-bottom:6px}.milik p{color:var(--mute)}
+@media(max-width:820px){.langkah{grid-template-columns:1fr;gap:12px}.lead{text-align:left;margin:-8px 0 18px}.milik{flex-direction:column;align-items:flex-start;gap:10px;padding:22px}}
 .kilat{display:inline-block;margin-bottom:18px;padding:7px 16px;border-radius:99px;background:#bef26422;border:1px solid #bef26488;color:#bef264;font-weight:800;font-size:.9rem;animation:kedip 2.4s infinite}
 @keyframes kedip{50%{box-shadow:0 0 0 6px #bef26418}}
 .kilat-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:10px}
@@ -164,6 +172,18 @@ figcaption .lihat{background:none;border:1px solid var(--line);color:#fff;margin
 <div class="geser"><figure class="tpl"><a class="shot" href="template.html?t=otomotif" target="_blank" aria-label="Lihat contoh" style="--a:#8b4a22;--b:#fff4e6;--t:#3b1f0e"><div class="bar">● ● ●</div><div class="hd"><span>🚗</span><b>Andi Pratama</b></div><div class="bx"><i></i><i></i><i></i></div></a><figcaption>Konsultan Otomotif<a class="lihat" href="template.html?t=otomotif" target="_blank">Lihat</a><a class="wa" data-paket="template Konsultan Otomotif">Pakai ini</a></figcaption></figure><figure class="tpl"><a class="shot" href="template.html?t=properti" target="_blank" aria-label="Lihat contoh" style="--a:#d6336c;--b:#fff0f6;--t:#4a0d24"><div class="bar">● ● ●</div><div class="hd"><span>🏠</span><b>Sari Properti</b></div><div class="bx"><i></i><i></i><i></i></div></a><figcaption>Konsultan Properti<a class="lihat" href="template.html?t=properti" target="_blank">Lihat</a><a class="wa" data-paket="template Konsultan Properti">Pakai ini</a></figcaption></figure><figure class="tpl"><a class="shot" href="template.html?t=asuransi" target="_blank" aria-label="Lihat contoh" style="--a:#1c7ed6;--b:#e7f5ff;--t:#0b2e4f"><div class="bar">● ● ●</div><div class="hd"><span>🛡️</span><b>Dewi Lestari</b></div><div class="bx"><i></i><i></i><i></i></div></a><figcaption>Konsultan Asuransi<a class="lihat" href="template.html?t=asuransi" target="_blank">Lihat</a><a class="wa" data-paket="template Konsultan Asuransi">Pakai ini</a></figcaption></figure><figure class="tpl"><a class="shot" href="template.html?t=motor" target="_blank" aria-label="Lihat contoh" style="--a:#b08d3c;--b:#1f1a12;--t:#f8edd0"><div class="bar">● ● ●</div><div class="hd"><span>🏍️</span><b>Budi Motor</b></div><div class="bx"><i></i><i></i><i></i></div></a><figcaption>Konsultan Motor<a class="lihat" href="template.html?t=motor" target="_blank">Lihat</a><a class="wa" data-paket="template Konsultan Motor">Pakai ini</a></figcaption></figure></div>
 </section>
 
+<section id="wujud">
+<h2>Punya bayangan? Kami bikin jadi nyata</h2>
+<p class="lead">Lihat website yang kamu suka? Kirim saja. Kami sesuaikan warna, isi, dan gayanya dengan bisnismu. Yang tadinya cuma di kepala, besok sudah bisa dibuka pelangganmu.</p>
+<div class="langkah">
+<div class="card"><b>1</b><h3>Kirim referensi</h3><p>Link, screenshot, atau sekadar cerita. Sekasar apa pun idenya, kami tangkap.</p></div>
+<div class="card"><b>2</b><h3>Kami racik</h3><p>Dimodifikasi sesuai merek, produk, dan karaktermu. Tetap terasa kamu.</p></div>
+<div class="card"><b>3</b><h3>Jadi milikmu</h3><p>Tayang dalam 24 jam dengan namamu. Tinggal sebar linknya.</p></div>
+</div>
+</section>
+
+<div class="milik"><div class="angka">100%</div><div><h3>Milikmu, selamanya</h3><p>Setelah serah terima, website buatan tampilin.web.id sepenuhnya jadi milikmu. Semua file kami serahkan. Mau dikembangkan atau dipindah, kamu yang pegang kendali.</p></div></div>
+
 <section id="karya">
 <h2>Website yang sudah kami bantu</h2>
 <div class="geser" id="karya-list"></div>
@@ -177,9 +197,9 @@ figcaption .lihat{background:none;border:1px solid var(--line);color:#fff;margin
 <section id="harga">
 <h2>Paket yang jelas</h2>
 <div class="grid">
-<div class="card"><h3>Mulai</h3><div class="price">Rp499rb</div><ul><li>1 halaman</li><li>Selesai 24 jam</li><li>Tombol WhatsApp</li><li>1 kali revisi</li></ul><a class="btn ghost wa" data-paket="Mulai">Pilih Mulai</a></div>
-<div class="card pick"><h3>Usaha</h3><div class="price">Rp1,2jt</div><ul><li>Selesai 24 jam</li><li>Sampai 5 halaman</li><li>Katalog produk dan promo</li><li>3 kali revisi</li></ul><a class="btn wa" data-paket="Usaha">Pilih Usaha</a></div>
-<div class="card"><h3>Khusus</h3><div class="price">Nego</div><ul><li>Fitur sesuai kebutuhan</li><li>Login atau pemesanan</li><li>Jadwal disepakati</li></ul><a class="btn ghost wa" data-paket="Khusus">Minta penawaran</a></div>
+<div class="card"><h3>Mulai</h3><div class="price">Rp499rb</div><ul><li>1 halaman</li><li>Selesai 24 jam</li><li>100% milikmu</li><li>Tombol WhatsApp</li><li>1 kali revisi</li></ul><a class="btn ghost wa" data-paket="Mulai">Pilih Mulai</a></div>
+<div class="card pick"><h3>Usaha</h3><div class="price">Rp1,2jt</div><ul><li>Selesai 24 jam</li><li>100% milikmu</li><li>Sampai 5 halaman</li><li>Katalog produk dan promo</li><li>3 kali revisi</li></ul><a class="btn wa" data-paket="Usaha">Pilih Usaha</a></div>
+<div class="card"><h3>Khusus</h3><div class="price">Nego</div><ul><li>Fitur sesuai kebutuhan</li><li>100% milikmu</li><li>Login atau pemesanan</li><li>Jadwal disepakati</li></ul><a class="btn ghost wa" data-paket="Khusus">Minta penawaran</a></div>
 </div>
 </section>
 
@@ -187,6 +207,8 @@ figcaption .lihat{background:none;border:1px solid var(--line);color:#fff;margin
 <h2>Sering ditanyakan</h2>
 <details><summary>Berapa lama pengerjaannya?</summary><p>Paket Mulai dan Usaha selesai dalam 24 jam setelah bahan (nama, foto produk, nomor WA) kami terima. Paket Khusus mengikuti jadwal yang disepakati.</p></details>
 <details><summary>Sudah termasuk domain dan hosting?</summary><p>Rinciannya kami tulis di penawaran, termasuk biaya perpanjangan.</p></details>
+<details><summary>Websitenya jadi milik siapa?</summary><p>Milikmu, 100%. Setelah serah terima, semua file website kami serahkan dan kamu bebas mengembangkan atau memindahkannya.</p></details>
+<details><summary>Boleh pakai contoh website lain sebagai referensi?</summary><p>Boleh. Kirim link atau screenshot-nya, lalu kami buat versi yang disesuaikan dengan bisnismu.</p></details>
 <details><summary>Belum punya foto atau teks, bisa?</summary><p>Bisa. Kami bantu susun dari cerita dan produkmu.</p></details>
 </section>
 
@@ -215,9 +237,8 @@ const lihat=new IntersectionObserver(es=>es.forEach(e=>{
 ["beranda","template","harga","tanya"].forEach(id=>lihat.observe(document.getElementById(id)));
 </script>
 <script>
-const hit=t=>navigator.sendBeacon("hit.php?t="+t);
-hit("view");
-document.querySelectorAll(".wa").forEach(a=>a.addEventListener("click",()=>hit("chat")));
+// Statistik butuh hosting PHP (hit.php). Di GitHub Pages dimatikan.
+const hit=()=>{};
 fetch("data.json",{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(d=>{
   const set=(el,v)=>{if(el&&v)el.textContent=v};
   set(document.querySelector("h1"),d.judul);
@@ -232,7 +253,7 @@ fetch("data.json",{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(d=>{
   if(d.wa)document.querySelectorAll(".wa").forEach(a=>a.href=a.href.replace(/wa\.me\/\d+/,"wa.me/"+d.wa.replace(/\D/g,"")));
   return d;
 }).catch(()=>{}).then(d=>{karya(d||{})});
-const KARYA=[["Info Mitsubishi","https://infomitsubishi.com"],["Econom Stock","https://economstock.com"],["Terminal Econom Stock","https://terminal.economstock.com"]];
+const KARYA=[["Info Mitsubishi","https://infomitsubishi.com"],["Econom Stock","https://economstock.com"],["Terminal Econom Stock","https://terminal.economstock.com"],["Build with Reys Store","https://store.buildwithreys.com"],["Toko HomeAI","https://toko-homeai.pro"],["OnGrid Trade","https://ongridtrade.netlify.app"]];
 function cekUrl(url){
   url=(url||"").trim();if(!url)return null;
   if(!/^https?:\/\//i.test(url))url="https://"+url;
@@ -249,7 +270,7 @@ function pratinjau(u,tag){
 }
 function karya(d){
   const box=document.getElementById("karya-list");box.textContent="";
-  for(let i=1;i<=6;i++){
+  for(let i=1;i<=9;i++){
     const def=KARYA[i-1]||[];
     let url=(d["url"+i]||def[1]||"").trim();
     if(!url)continue;
@@ -272,7 +293,7 @@ function karya(d){
   box.closest("section").hidden=!box.children.length;
 }
 let tahan;const fab=document.querySelector(".fab");
-fab.addEventListener("pointerdown",()=>{tahan=setTimeout(()=>{tahan="ok";location.href="admin.php"},3000)});
+fab.addEventListener("pointerdown",()=>{tahan=setTimeout(()=>{tahan="ok";location.href="admin.html"},3000)});
 ["pointerup","pointerleave","pointercancel"].forEach(ev=>fab.addEventListener(ev,()=>{if(tahan!=="ok")clearTimeout(tahan)}));
 fab.addEventListener("click",e=>{if(tahan==="ok")e.preventDefault()},true);
 fab.addEventListener("contextmenu",e=>e.preventDefault());

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin Tampilin</title>
+<style>
+body{font:16px system-ui;background:#03140f;color:#fff;max-width:640px;margin:auto;padding:20px}
+input,button{font:inherit;width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:0;margin:4px 0 12px}
+button{background:#34d399;color:#032017;font-weight:700;cursor:pointer}.out{background:#ffffff20;color:#fff}
+.msg{background:#34d39933;padding:10px 14px;border-radius:12px}.msg:empty{display:none}
+a{color:#bef264}small{color:#b4d6c9}
+</style>
+<h1>Admin Tampilin</h1>
+<p class="msg" id="msg"></p>
+<div id="masuk">
+<p><small>Masukkan token GitHub kamu. Token hanya disimpan di browser ini. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Buat token</a>: pilih repo <b>Tampilinweb</b>, izin <b>Contents: Read and write</b>.</small></p>
+<input type="password" id="token" placeholder="github_pat_…" autocomplete="off">
+<button id="btnMasuk">Masuk</button>
+</div>
+<form id="form" hidden>
+<h2>Edit isi</h2><p><small>Kolom kosong memakai teks bawaan. Setelah disimpan, website berubah dalam 1–2 menit.</small></p>
+<div id="kolom"></div>
+<button>Simpan</button>
+<button type="button" class="out" id="btnKeluar">Keluar</button>
+</form>
+<script>
+const REPO="chamdani49-boop/Tampilinweb",FILE="data.json",API="https://api.github.com/repos/"+REPO+"/contents/"+FILE;
+const F={wa:"Nomor WhatsApp (62…)",nama:"Nama di tombol chat",judul:"Judul utama",sub:"Teks pembuka",harga1:"Harga Mulai",harga2:"Harga Usaha",harga3:"Harga Khusus"};
+for(let i=1;i<=3;i++)Object.assign(F,{["nama"+i]:"Ulasan "+i+": nama",["bid"+i]:"Ulasan "+i+": bidang",["isi"+i]:"Ulasan "+i+": isi"});
+for(let i=1;i<=9;i++)Object.assign(F,{["web"+i]:"Karya "+i+": nama website",["url"+i]:"Karya "+i+": link (https://…)"});
+const $=id=>document.getElementById(id),msg=t=>$("msg").textContent=t;
+let sha=null;
+const h=()=>({Authorization:"Bearer "+localStorage.tpToken,Accept:"application/vnd.github+json"});
+const b64=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,"")),c=>c.charCodeAt(0)));
+for(const[k,l]of Object.entries(F)){
+  const lb=document.createElement("label");lb.textContent=l;
+  const i=document.createElement("input");i.name=k;if(k==="wa"){i.inputMode="tel";i.placeholder="6289654619822"}
+  lb.append(i);$("kolom").append(lb);
+}
+async function muat(){
+  msg("Memuat…");
+  const r=await fetch(API+"?t="+Date.now(),{headers:h()});
+  if(r.status===401||r.status===403){localStorage.removeItem("tpToken");msg("Token salah atau tidak punya izin.");return}
+  let d={};
+  if(r.ok){const j=await r.json();sha=j.sha;try{d=JSON.parse(unb64(j.content))}catch(e){}}
+  else if(r.status!==404){msg("Gagal memuat ("+r.status+").");return}
+  for(const k in F)$("form").elements[k].value=d[k]||"";
+  $("masuk").hidden=true;$("form").hidden=false;msg("");
+}
+$("btnMasuk").onclick=()=>{const t=$("token").value.trim();if(!t)return;localStorage.tpToken=t;muat()};
+$("btnKeluar").onclick=()=>{localStorage.removeItem("tpToken");location.reload()};
+$("form").onsubmit=async e=>{
+  e.preventDefault();msg("Menyimpan…");
+  const d={};for(const k in F)d[k]=$("form").elements[k].value.trim().slice(0,500);
+  d.wa=d.wa.replace(/\D/g,"");if(d.wa.startsWith("0"))d.wa="62"+d.wa.slice(1);
+  $("form").elements.wa.value=d.wa;
+  const body={message:"Update isi website dari admin",content:b64(JSON.stringify(d,null,1))};if(sha)body.sha=sha;
+  const r=await fetch(API,{method:"PUT",headers:h(),body:JSON.stringify(body)});
+  if(r.ok){sha=(await r.json()).content.sha;msg("Tersimpan. Website berubah dalam 1–2 menit.")}
+  else msg(r.status===409?"Data berubah di tempat lain. Muat ulang halaman lalu coba lagi.":"Gagal menyimpan ("+r.status+").");
+};
+if(localStorage.tpToken)muat();
+</script>
+</html>
