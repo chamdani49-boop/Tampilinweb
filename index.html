@@ -39,17 +39,18 @@ section{padding:84px 0}
 .stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;padding:20px 0}
 .live-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#03140f;color:#b4d6c9;font-size:.68rem;font-weight:600}
 .live-bar i{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px #22c55e33}
-.live-view{position:relative;height:440px;overflow:hidden}
-.live-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .8s}
-.live-view img.on{opacity:1}
+.live-view{position:relative;overflow:hidden}
 .live-cap{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:99px;background:#ffffff14;border:1px solid var(--line);font-size:.85rem;font-weight:600}
 .live-cap i{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:on 2s infinite}
 .live-cap b{color:#bef264}
 .phone{width:270px;background:#fff;color:#06281d;border:9px solid #ffffff55;border-radius:42px;overflow:hidden;transform:rotate(4deg);box-shadow:0 40px 90px #10b98166}
-.cover{height:170px;background:var(--g);padding:28px 20px;color:#fff;font-weight:800;font-size:1.7rem;line-height:1.15;display:flex;align-items:flex-end}
+.cover{height:170px;background:linear-gradient(150deg,var(--pa,#10b981),var(--pb,#bef264));padding:22px 20px;color:#fff;font-weight:800;font-size:1.6rem;line-height:1.15;display:flex;flex-direction:column;justify-content:flex-end;transition:background .6s}
+.cover small{font-size:.8rem;font-weight:600;opacity:.9;margin-top:4px}
+.item span{font-weight:400;opacity:.7}
+.live-view>*{transition:opacity .35s}.live-view.ganti>*{opacity:0}
 .item{display:flex;gap:12px;align-items:center;padding:12px 16px;font-size:.85rem;font-weight:600}
-.item i{width:48px;height:48px;border-radius:14px;background:#d1fae5;font:400 1.5rem/48px sans-serif;text-align:center}
-.order{margin:10px 16px 22px;background:#06281d;color:#fff;text-align:center;padding:12px;border-radius:14px;font-weight:800;font-size:.9rem}
+.item i{width:48px;height:48px;border-radius:14px;background:var(--pc,#d1fae5);transition:background .6s;font:400 1.5rem/48px sans-serif;text-align:center}
+.order{margin:10px 16px 22px;background:var(--pd,#06281d);transition:background .6s;color:#fff;text-align:center;padding:12px;border-radius:14px;font-weight:800;font-size:.9rem}
 .float{position:absolute;background:#fff;color:#06281d;padding:12px 16px;border-radius:16px;font-weight:800;font-size:.85rem;box-shadow:0 16px 40px #0008}
 .f1{top:60px;left:0}.f2{bottom:70px;right:0}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -120,7 +121,7 @@ nav{min-height:58px}
 nav .btn{padding:10px 20px;font-size:.9rem}
 @media(max-width:820px){
 nav .btn{margin-left:auto;padding:8px 16px;font-size:.82rem}
-.stage{padding:4px 0 0;gap:14px}.phone{width:220px;border-width:7px;border-radius:34px;transform:rotate(2deg)}.live-view{height:330px}.cover{height:130px;font-size:1.35rem}.item{padding:9px 14px}.float{display:none}
+.stage{padding:4px 0 0;gap:14px}.phone{width:220px;border-width:7px;border-radius:34px;transform:rotate(2deg)}.cover{height:130px;font-size:1.35rem}.item{padding:9px 14px}.float{display:none}
 .hero{gap:18px}.hero p{margin:16px 0 22px}
 .kilat-strip{gap:8px}.kilat-strip div{padding:12px 6px;border-radius:18px}.kilat-strip span{font-size:.72rem}
 #layanan .icon{font-size:1.6rem;margin-bottom:8px}
@@ -171,16 +172,16 @@ figcaption .lihat{background:none;border:1px solid var(--line);color:#fff;margin
 </div>
 <div class="stage">
 <div class="phone">
-<div class="live-bar" aria-hidden="true"><i></i><span id="live-host">tampilin.web.id</span></div>
+<div class="live-bar" aria-hidden="true"><i></i><span>namamu.com</span></div>
 <div class="live-view" id="live" aria-hidden="true">
-<div class="cover">Andi Pratama<br>Konsultan otomotif</div>
-<div class="item"><i>🚗</i><div>Daftar unit<br>Lihat harga</div></div>
-<div class="item"><i>🧮</i><div>Simulasi kredit<br>Tanya cicilan</div></div>
-<div class="item"><i>🎁</i><div>Promo bulan ini<br>Cek bonusnya</div></div>
-<div class="order">Chat Andi di WhatsApp</div>
+<div class="cover"><span id="p-nama">Andi Pratama</span><small id="p-peran">Konsultan otomotif</small></div>
+<div class="item"><i>🚗</i><div>Daftar unit<br><span>Lihat harga</span></div></div>
+<div class="item"><i>🧮</i><div>Simulasi kredit<br><span>Tanya cicilan</span></div></div>
+<div class="item"><i>🎁</i><div>Promo bulan ini<br><span>Cek bonusnya</span></div></div>
+<div class="order" id="p-order">Chat Andi di WhatsApp</div>
 </div>
 </div>
-<a class="live-cap" id="live-cap" href="#karya"><i></i><span>Contoh tampilan</span></a>
+<a class="live-cap" id="live-cap" href="#template"><i></i><span>Desain sesuai bidangmu: <b id="p-bid">Sales mobil</b></span></a>
 <div class="float f1" aria-hidden="true">🔗 Satu link</div>
 <div class="float f2" aria-hidden="true">🤝 Mudah dipercaya</div>
 </div>
@@ -280,7 +281,7 @@ fetch("data.json",{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(d=>{
   });
   if(d.wa)document.querySelectorAll(".wa").forEach(a=>a.href=a.href.replace(/wa\.me\/\d+/,"wa.me/"+d.wa.replace(/\D/g,"")));
   return d;
-}).catch(()=>{}).then(d=>{karya(d||{});live(d||{})});
+}).catch(()=>{}).then(d=>{karya(d||{})});
 const KARYA=[["Info Mitsubishi","https://infomitsubishi.com","Website sales mobil: katalog unit, pilihan warna, simulasi kredit, dan jadwal test drive."],["Econom Stock","https://economstock.com","Portal analisis saham yang rapi dan enak dibaca di HP."],["Terminal Econom Stock","https://terminal.economstock.com","Terminal data saham dengan tampilan dashboard."],["Build with Reys Store","https://store.buildwithreys.com","Toko online dengan katalog produk dan pemesanan langsung."],["Toko HomeAI","https://toko-homeai.pro","Toko online produk rumah pintar dengan tombol pesan cepat."],["OnGrid Trade","https://ongridtrade.netlify.app","Website trading dengan tampilan modern dan informatif."]];
 function cekUrl(url){
   url=(url||"").trim();if(!url)return null;
@@ -296,28 +297,26 @@ function pratinjau(u,tag){
   img.onerror=()=>img.remove();
   pv.append(img,bar);return pv;
 }
-function live(d){
-  const view=document.getElementById("live"),host=document.getElementById("live-host"),cap=document.getElementById("live-cap");
-  const list=[];
-  for(let i=1;i<=9;i++){const def=KARYA[i-1]||[];const u=cekUrl(d["url"+i]||def[1]);if(u)list.push(u)}
-  if(!list.length)return;
-  const imgs=list.map(u=>{const m=new Image();m.alt="";m.decoding="async";
-    m.src="https://s.wordpress.com/mshots/v1/"+encodeURIComponent(u.href)+"?vpw=390&vph=844&w=390&h=844";
-    m.onerror=()=>{m.dataset.gagal=1};view.append(m);return m});
-  let n=-1;
-  const tampil=()=>{
-    for(let k=0;k<list.length;k++){n=(n+1)%list.length;if(!imgs[n].dataset.gagal)break}
-    if(imgs[n].dataset.gagal)return;
-    imgs.forEach((m,k)=>m.classList.toggle("on",k===n));
-    const h=list[n].hostname.replace(/^www\./,"");
-    host.textContent=h;
-    cap.href=list[n].href;cap.target="_blank";cap.rel="noopener";
-    cap.querySelector("span").innerHTML="";
-    cap.querySelector("span").append("Sudah tayang: ",Object.assign(document.createElement("b"),{textContent:h}));
-  };
-  const mulai=()=>{tampil();if(list.length>1&&!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(tampil,3500)};
-  let jalan=0;const sekali=()=>{if(!jalan++)mulai()};
-  imgs.forEach(m=>m.addEventListener("load",sekali,{once:true}));
+function live(){
+  const P=[
+   ["Andi Pratama","Konsultan otomotif","Sales mobil","#c2410c","#f59f00","#ffedd5","#7c2d12",[["🚗","Daftar unit","Lihat harga"],["🧮","Simulasi kredit","Tanya cicilan"],["🎁","Promo bulan ini","Cek bonusnya"]]],
+   ["Sari Wulandari","Agen properti","Properti","#d6336c","#f783ac","#ffe3ec","#7a1c3d",[["🏡","Rumah tersedia","Lihat tipe"],["📍","Jadwal survei","Pilih tanggal"],["🏦","Bantu KPR","Hitung cicilan"]]],
+   ["Dewi Lestari","Konsultan asuransi","Asuransi","#1c7ed6","#66d9e8","#dbeefe","#0b3a66",[["🛡️","Pilihan proteksi","Bandingkan"],["💬","Konsultasi gratis","Tanya dulu"],["⚡","Bantu klaim","Proses cepat"]]],
+   ["Budi Santoso","Dealer motor","Motor","#9c6f1e","#e0b354","#fbefd5","#3b2a0c",[["🛵","Unit ready","Lihat harga"],["💸","DP ringan","Mulai 1 jutaan"],["🚚","Antar ke rumah","Gratis ongkir"]]]];
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const view=document.getElementById("live"),ph=view.closest(".phone"),$=id=>document.getElementById(id);
+  let n=0;
+  setInterval(()=>{
+    n=(n+1)%P.length;const[nm,peran,bid,a,b,c,dd,it]=P[n];
+    view.classList.add("ganti");
+    setTimeout(()=>{
+      ph.style.cssText="--pa:"+a+";--pb:"+b+";--pc:"+c+";--pd:"+dd;
+      $("p-nama").textContent=nm;$("p-peran").textContent=peran;$("p-bid").textContent=bid;
+      $("p-order").textContent="Chat "+nm.split(" ")[0]+" di WhatsApp";
+      view.querySelectorAll(".item").forEach((el,k)=>{el.querySelector("i").textContent=it[k][0];el.querySelector("div").firstChild.textContent=it[k][1];el.querySelector("span").textContent=it[k][2]});
+      view.classList.remove("ganti");
+    },350);
+  },3200);
 }
 function karya(d){
   const box=document.getElementById("karya-list");box.textContent="";
@@ -344,6 +343,7 @@ function karya(d){
   }
   box.closest("section").hidden=!box.children.length;
 }
+live();
 if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 let pasang;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();pasang=e;document.getElementById("pasang").hidden=false});
