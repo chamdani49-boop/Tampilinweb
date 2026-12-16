@@ -27,8 +27,7 @@ a{color:#bef264}small{color:#b4d6c9}
 <script>
 const REPO="chamdani49-boop/Tampilinweb",FILE="data.json",API="https://api.github.com/repos/"+REPO+"/contents/"+FILE;
 const F={wa:"Nomor WhatsApp (62…)",nama:"Nama di tombol chat",judul:"Judul utama",sub:"Teks pembuka",harga1:"Harga Mulai",harga2:"Harga Usaha",harga3:"Harga Khusus"};
-for(let i=1;i<=3;i++)Object.assign(F,{["nama"+i]:"Ulasan "+i+": nama",["bid"+i]:"Ulasan "+i+": bidang",["isi"+i]:"Ulasan "+i+": isi"});
-for(let i=1;i<=9;i++)Object.assign(F,{["web"+i]:"Karya "+i+": nama website",["url"+i]:"Karya "+i+": link (https://…)"});
+for(let i=1;i<=9;i++)Object.assign(F,{["web"+i]:"Karya "+i+": nama website",["url"+i]:"Karya "+i+": link (https://…)",["ket"+i]:"Karya "+i+": keterangan singkat"});
 const $=id=>document.getElementById(id),msg=t=>$("msg").textContent=t;
 let sha=null;
 const h=()=>({Authorization:"Bearer "+localStorage.tpToken,Accept:"application/vnd.github+json"});
