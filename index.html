@@ -435,7 +435,7 @@ fetch("data.json",{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(d=>{
   if(d.wa)document.querySelectorAll(".wa").forEach(a=>a.href=a.href.replace(/wa\.me\/\d+/,"wa.me/"+d.wa.replace(/\D/g,"")));
   return d;
 }).catch(()=>{}).then(d=>{karya(d||{})});
-const KARYA=[["Info Mitsubishi","https://infomitsubishi.com","Website sales mobil: katalog unit, pilihan warna, simulasi kredit, dan jadwal test drive."],["Econom Stock","https://economstock.com","Portal analisis saham yang rapi dan enak dibaca di HP."],["Terminal Econom Stock","https://terminal.economstock.com","Terminal data saham dengan tampilan dashboard."],["Build with Reys Store","https://store.buildwithreys.com","Toko online dengan katalog produk dan pemesanan langsung."],["Toko HomeAI","https://toko-homeai.pro","Toko online produk rumah pintar dengan tombol pesan cepat."]];
+const KARYA=[["Info Mitsubishi","https://infomitsubishi.com","Website sales mobil: katalog unit, pilihan warna, simulasi kredit, dan jadwal test drive."],["Econom Stock","https://economstock.com","Portal analisis saham yang rapi dan enak dibaca di HP."],["Terminal Econom Stock","https://terminal.economstock.com","Terminal data saham dengan tampilan dashboard."],["Build with Reys Store","https://store.buildwithreys.com","Toko online dengan katalog produk dan pemesanan langsung."],["Toko HomeAI","https://toko-homeai.pro","Toko online produk rumah pintar dengan tombol pesan cepat."],["TVBT Pro","https://chamdani49-boop.github.io/winrate_backtest/","Robot sinyal crypto live 24/7: winrate, backtest, dan pantau posisi langsung dari HP."]];
 function cekUrl(url){
   url=(url||"").trim();if(!url)return null;
   if(!/^https?:\/\//i.test(url))url="https://"+url;
