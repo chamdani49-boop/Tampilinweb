@@ -1,6 +1,6 @@
 /* Service worker sederhana: halaman utama selalu diambil dari jaringan
    (supaya perubahan dari admin langsung terlihat), dengan cadangan offline. */
-const V = 'tampilin-v19';
+const V = 'tampilin-v20';
 const OFFLINE = ['./', 'index.html', 'template.html', 'icons/icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(OFFLINE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())); });

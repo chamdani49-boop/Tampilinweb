@@ -437,7 +437,20 @@ fetch("data.json",{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(d=>{
   if(d.wa)document.querySelectorAll(".wa").forEach(a=>a.href=a.href.replace(/wa\.me\/\d+/,"wa.me/"+d.wa.replace(/\D/g,"")));
   return d;
 }).catch(()=>{}).then(d=>{karya(d||{})});
-const KARYA=[["Info Mitsubishi","https://infomitsubishi.com","Website sales mobil: katalog unit, pilihan warna, simulasi kredit, dan jadwal test drive."],["Econom Stock","https://economstock.com","Portal analisis saham yang rapi dan enak dibaca di HP."],["Terminal Econom Stock","https://terminal.economstock.com","Terminal data saham dengan tampilan dashboard."],["Build with Reys Store","https://store.buildwithreys.com","Toko online dengan katalog produk dan pemesanan langsung."],["Toko HomeAI","https://toko-homeai.pro","Toko online produk rumah pintar dengan tombol pesan cepat."],["TVBT Pro","https://chamdani49-boop.github.io/winrate_backtest/","Robot sinyal crypto live 24/7: winrate, backtest, dan pantau posisi langsung dari HP."]];
+const KARYA=[["Info Mitsubishi","https://infomitsubishi.com","Website sales mobil: katalog unit, pilihan warna, simulasi kredit, dan jadwal test drive."],["Econom Stock","https://economstock.com","Portal analisis saham yang rapi dan enak dibaca di HP."],["Terminal Econom Stock","https://terminal.economstock.com","Terminal data saham dengan tampilan dashboard."],["Build with Reys Store","https://store.buildwithreys.com","Toko online dengan katalog produk dan pemesanan langsung."],["Toko HomeAI","https://toko-homeai.pro","Toko online produk rumah pintar dengan tombol pesan cepat."],["Rendering Pro","https://renderingpro.my.id/","Website jasa rendering dengan galeri hasil kerja dan tombol order cepat."],["Kasih Praktis","https://kasihpraktis-kelas-8ff08e.pages.dev/","Halaman kelas online yang ringkas, jelas, dan langsung ke pendaftaran."],["Oto Galagala","https://www.oto.galagala.co.id/?m=1","Website otomotif dengan info unit dan promo terbaru."],["Pilkasim MTsN 3 Mataram","https://pilkasim.mtsn3mataram.sch.id/?m=1","Website pemilihan ketua OSIM sekolah, praktis dibuka siswa dari HP."],["Jawara Laundry","https://www.jawaraapp.web.id/p/laundry.html?m=1","Halaman usaha laundry: daftar layanan, harga, dan pesan lewat WhatsApp."],["Kaspro","https://www.kaspro.web.id/?m=1","Website aplikasi kas yang rapi dan mudah dipahami."]];
+// mShots mengirim gambar "Generating Preview" dulu (ukurannya beda dari yang diminta).
+// Gambar itu disembunyikan, lalu dicoba lagi; kalau tetap gagal, kartu memakai nama domain saja.
+function shot(img,href,w,h){
+  let coba=0;
+  const muat=()=>{img.src="https://s.wordpress.com/mshots/v1/"+encodeURIComponent(href)+"?w="+w+"&h="+h+(coba?"&r="+coba:"")};
+  img.style.opacity=0;img.style.transition="opacity .4s";
+  img.onload=()=>{
+    if(img.naturalWidth===w){img.style.opacity=1;return}
+    if(++coba<=4)setTimeout(muat,4000);else img.remove();
+  };
+  img.onerror=()=>img.remove();
+  muat();
+}
 function cekUrl(url){
   url=(url||"").trim();if(!url)return null;
   if(!/^https?:\/\//i.test(url))url="https://"+url;
@@ -491,7 +504,7 @@ function live(){
 }
 function karya(d){
   const box=document.getElementById("karya-list");box.textContent="";
-  for(let i=1;i<=9;i++){
+  for(let i=1;i<=12;i++){
     const def=KARYA[i-1]||[];
     let url=(d["url"+i]||def[1]||"").trim();
     if(!url)continue;
@@ -503,8 +516,7 @@ function karya(d){
     const pv=document.createElement("div");pv.className="pv";pv.textContent=host;
     const bar=document.createElement("div");bar.className="bar";bar.textContent="● ● ●  "+host;
     const img=new Image();img.loading="lazy";img.alt="Tampilan "+host;
-    img.src="https://s.wordpress.com/mshots/v1/"+encodeURIComponent(u.href)+"?w=800&h=600";
-    img.onerror=()=>img.remove();
+    shot(img,u.href,800,600);
     pv.append(img,bar);
     const h=document.createElement("h3");h.textContent=d["web"+i]||def[0]||host;
     const sm=document.createElement("small");sm.textContent=host;
