@@ -60,11 +60,14 @@ section{padding:84px 0}
 .f1{top:70px;left:auto;right:calc(50% + 90px);z-index:3}
 .f2{display:none}
 .live-cap{position:absolute;bottom:18px;right:calc(50% - 210px);z-index:3;padding:12px 20px;font-size:.92rem;background:#ffffff1f;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.stage.ada-orang{justify-content:flex-end}
-.stage.ada-orang .phone{margin-right:0}
-.stage.ada-orang .f1{right:220px}
-.stage.ada-orang .live-cap{right:0}
-.orang{display:block;position:absolute;bottom:0;right:200px;height:600px;max-width:none;z-index:1;filter:drop-shadow(0 30px 40px #0008);-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-image:linear-gradient(#000 85%,transparent)}
+}
+@media(min-width:1100px){
+.hero.ada-orang{grid-template-columns:1fr 620px;gap:10px}
+.ada-orang .stage{display:block;width:620px;height:640px;min-height:0}
+.ada-orang .orang{display:block;position:absolute;left:0;bottom:0;height:640px;width:auto;z-index:1;filter:drop-shadow(0 30px 50px #000a);-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+.ada-orang .phone{position:absolute;left:330px;top:14px;width:290px}
+.ada-orang .f1{top:40px;left:-10px;right:auto}
+.ada-orang .live-cap{position:absolute;right:-10px;bottom:6px}
 }
 .phone{width:270px;background:#fff;color:#06281d;border:9px solid #ffffff55;border-radius:42px;overflow:hidden;transform:rotate(4deg);box-shadow:0 40px 90px #10b98166}
 .cover{height:170px;background:linear-gradient(150deg,var(--pa,#10b981),var(--pb,#bef264));padding:22px 20px;color:#fff;font-weight:800;font-size:1.6rem;line-height:1.15;display:flex;flex-direction:column;justify-content:flex-end;transition:background .6s}
@@ -194,7 +197,6 @@ figcaption .lihat{background:none;border:1px solid var(--line);color:#fff;margin
 <div class="row"><a class="btn wa">Konsultasi gratis</a><a class="btn ghost" href="#harga">Lihat paket</a></div>
 </div>
 <div class="stage">
-<img class="orang" src="img/hero-orang.png" alt="" aria-hidden="true" onload="this.parentNode.classList.add('ada-orang')" onerror="this.remove()">
 <div class="phone">
 <div class="live-bar" aria-hidden="true"><i></i><span>namamu.com</span></div>
 <div class="live-view" id="live" aria-hidden="true">
@@ -368,6 +370,11 @@ function karya(d){
   box.closest("section").hidden=!box.children.length;
 }
 live();
+if(matchMedia("(min-width:1100px)").matches){
+  const o=new Image();o.className="orang";o.alt="";o.setAttribute("aria-hidden","true");o.decoding="async";
+  o.onload=()=>{const st=document.querySelector(".stage");st.prepend(o);st.closest(".hero").classList.add("ada-orang")};
+  o.src="img/hero-orang.png";
+}
 if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 let pasang;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();pasang=e;document.getElementById("pasang").hidden=false});
