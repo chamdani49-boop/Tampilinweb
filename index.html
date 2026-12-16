@@ -507,7 +507,7 @@ function karya(d){
   for(let i=1;i<=12;i++){
     const def=KARYA[i-1]||[];
     let url=(d["url"+i]||def[1]||"").trim();
-    if(!url)continue;
+    if(!url||url==="-")continue; // isi "-" di admin untuk menyembunyikan karya ini
     if(!/^https?:\/\//i.test(url))url="https://"+url;
     let u;try{u=new URL(url)}catch(e){continue}
     if(!/^https?:$/.test(u.protocol))continue;
