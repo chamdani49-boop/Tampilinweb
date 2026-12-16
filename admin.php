@@ -10,6 +10,7 @@ function pw_cek($pw){ $h = pw_hash(); return $h ? password_verify($pw, $h) : has
 $_SESSION['csrf'] ??= bin2hex(random_bytes(16));
 $fields = ['wa'=>'Nomor WhatsApp (62…)','nama'=>'Nama di tombol chat','judul'=>'Judul utama','sub'=>'Teks pembuka','harga1'=>'Harga Mulai','harga2'=>'Harga Usaha','harga3'=>'Harga Khusus'];
 for ($i=1;$i<=3;$i++) $fields += ["nama$i"=>"Ulasan $i: nama","bid$i"=>"Ulasan $i: bidang","isi$i"=>"Ulasan $i: isi"];
+for ($i=1;$i<=6;$i++) $fields += ["web$i"=>"Karya $i: nama website","url$i"=>"Karya $i: link (https://…)"];
 $msg = '';
 if ($_SERVER['REQUEST_METHOD']==='POST' && hash_equals($_SESSION['csrf'], (string)($_POST['csrf'] ?? ''))) {
   if (isset($_POST['login'])) {
