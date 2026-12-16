@@ -289,6 +289,15 @@ summary{font-size:.92rem}details p{font-size:.86rem}
 .end{padding:32px 18px;border-radius:22px}.end h2{font-size:1.3rem;margin-bottom:16px}
 footer{padding:22px 0}
 }
+
+.beda{margin:28px 0 0;padding:20px 24px;border-radius:22px;background:linear-gradient(135deg,#10b98126,#bef26412);border:1px solid #bef26440}
+.beda h2{font-size:1.25rem;text-align:left;margin:0 0 12px}
+.beda ul{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;margin:0}
+.beda li{display:flex;flex-direction:column;line-height:1.35;padding-left:26px;position:relative}
+.beda li::before{content:"✓";position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:50%;background:var(--g);color:#032017;font-size:.7rem;display:grid;place-items:center}
+.beda s{color:#ffffff66;font-size:.8rem;text-decoration-color:#ff6b6b99}
+.beda b{font-size:.95rem}
+@media(max-width:820px){.beda{margin-top:20px;padding:14px 16px;border-radius:18px}.beda h2{font-size:1.05rem;margin-bottom:10px}.beda ul{grid-template-columns:1fr;gap:8px}.beda s{font-size:.74rem}.beda b{font-size:.88rem}}
 </style>
 </head>
 <body>
@@ -321,6 +330,16 @@ footer{padding:22px 0}
 </section>
 
 <div class="kilat-strip"><div><svg class="ks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b>24 jam</b><span>website jadi</span></div><div><svg class="ks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><b>1 link</b><span>siap disebar</span></div><div><svg class="ks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg><b>0 ribet</b><span>kami kerjakan</span></div></div>
+
+<div class="beda">
+<h2>Kenapa tampilin beda?</h2>
+<ul>
+<li><s>Template kaku, kelihatan jadul</s><b>Desain kekinian, rasa aplikasi</b></li>
+<li><s>Jadinya berminggu-minggu</s><b>Tayang dalam 24 jam</b></li>
+<li><s>Berantakan saat dibuka di HP</s><b>Mulus di HP, bisa dipasang di layar utama</b></li>
+<li><s>Terikat platform orang lain</s><b>100% milikmu</b></li>
+</ul>
+</div>
 
 <section id="layanan">
 <h2>Cocok untuk berbagai bidang</h2>
@@ -416,7 +435,7 @@ fetch("data.json",{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(d=>{
   if(d.wa)document.querySelectorAll(".wa").forEach(a=>a.href=a.href.replace(/wa\.me\/\d+/,"wa.me/"+d.wa.replace(/\D/g,"")));
   return d;
 }).catch(()=>{}).then(d=>{karya(d||{})});
-const KARYA=[["Info Mitsubishi","https://infomitsubishi.com","Website sales mobil: katalog unit, pilihan warna, simulasi kredit, dan jadwal test drive."],["Econom Stock","https://economstock.com","Portal analisis saham yang rapi dan enak dibaca di HP."],["Terminal Econom Stock","https://terminal.economstock.com","Terminal data saham dengan tampilan dashboard."],["Build with Reys Store","https://store.buildwithreys.com","Toko online dengan katalog produk dan pemesanan langsung."],["Toko HomeAI","https://toko-homeai.pro","Toko online produk rumah pintar dengan tombol pesan cepat."],["OnGrid Trade","https://ongridtrade.netlify.app","Website trading dengan tampilan modern dan informatif."]];
+const KARYA=[["Info Mitsubishi","https://infomitsubishi.com","Website sales mobil: katalog unit, pilihan warna, simulasi kredit, dan jadwal test drive."],["Econom Stock","https://economstock.com","Portal analisis saham yang rapi dan enak dibaca di HP."],["Terminal Econom Stock","https://terminal.economstock.com","Terminal data saham dengan tampilan dashboard."],["Build with Reys Store","https://store.buildwithreys.com","Toko online dengan katalog produk dan pemesanan langsung."],["Toko HomeAI","https://toko-homeai.pro","Toko online produk rumah pintar dengan tombol pesan cepat."]];
 function cekUrl(url){
   url=(url||"").trim();if(!url)return null;
   if(!/^https?:\/\//i.test(url))url="https://"+url;
