@@ -19,8 +19,8 @@
 <style>
 :root{--bg:#03140f;--card:#ffffff12;--line:#ffffff30;--ink:#fff;--mute:#b4d6c9;--g:linear-gradient(100deg,#10b981,#34d399 55%,#bef264);color-scheme:dark}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
-body{background:radial-gradient(circle at 85% 5%,#10b98173,transparent 40rem),radial-gradient(circle at 0 35%,#84cc1645,transparent 35rem),var(--bg);color:var(--ink);font:400 16px/1.65 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:hidden}
+html{overflow-x:hidden;overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:96px}
+body{background:radial-gradient(circle at 85% 5%,#10b98173,transparent 40rem),radial-gradient(circle at 0 35%,#84cc1645,transparent 35rem),var(--bg);color:var(--ink);overflow-x:clip;font:400 16px/1.65 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(1120px,100% - 36px);margin:auto}
 h1,h2,h3{line-height:1.15;letter-spacing:-.03em}
@@ -70,9 +70,9 @@ section{padding:84px 0}
 .ada-orang .orang{display:block;position:absolute;right:140px;bottom:0;height:660px;width:auto;max-width:none;z-index:1;filter:drop-shadow(0 30px 50px #000a);-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
 .ada-orang .phone{position:absolute;right:0;top:20px;width:300px;z-index:2}
 .ada-orang .f1{top:70px;left:auto;right:260px}
-.ada-orang .live-cap{position:absolute;right:-6px;bottom:8px}
+.ada-orang .live-cap{position:absolute;right:0;bottom:8px}
 }
-@media(min-width:821px) and (max-width:1099px){.ada-orang .stage{zoom:.82;width:122%}}
+@media(min-width:821px) and (max-width:1099px){.hero.ada-orang{grid-template-columns:1fr 1fr;gap:0}.ada-orang .stage{height:620px}.ada-orang .orang{height:620px;right:132px}.ada-orang .phone{width:282px}}
 
 .phone{width:270px;background:#fff;color:#06281d;border:9px solid #ffffff55;border-radius:42px;overflow:hidden;transform:rotate(4deg);box-shadow:0 40px 90px #10b98166}
 .cover{height:170px;background:linear-gradient(150deg,var(--pa,#10b981),var(--pb,#bef264));padding:22px 20px;color:#fff;font-weight:800;font-size:1.6rem;line-height:1.15;display:flex;flex-direction:column;justify-content:flex-end;transition:background .6s}
