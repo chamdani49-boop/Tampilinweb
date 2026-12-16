@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#03140f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Tampilin: Website Personal Branding</title>
+<meta name="description" content="Tampilin membuat website personal untuk konsultan dan marketing: profil, katalog produk, dan tombol WhatsApp dalam satu link.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#03140f;--card:#ffffff12;--line:#ffffff30;--ink:#fff;--mute:#b4d6c9;--g:linear-gradient(100deg,#10b981,#34d399 55%,#bef264);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{background:radial-gradient(circle at 85% 5%,#10b98173,transparent 40rem),radial-gradient(circle at 0 35%,#84cc1645,transparent 35rem),var(--bg);color:var(--ink);font:400 16px/1.65 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,100% - 36px);margin:auto}
+h1,h2,h3{line-height:1.15;letter-spacing:-.03em}
+h1{font-size:clamp(2.6rem,6.5vw,4.5rem);font-weight:800}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);text-align:center;margin-bottom:40px}
+nav{position:sticky;top:12px;z-index:9;display:flex;align-items:center;gap:28px;margin-top:12px;padding:10px 10px 10px 22px;background:#ffffff12;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:99px}
+nav b{font-size:1.3rem;margin-right:auto}
+.btn{display:inline-block;background:var(--g);padding:13px 26px;border-radius:99px;font-weight:800;color:#032017;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.ghost{background:none;border:1px solid var(--line);color:#fff}
+:focus-visible{outline:3px solid #bef264;outline-offset:3px}
+section{padding:84px 0}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero p{color:var(--mute);font-size:1.15rem;margin:22px 0 30px;max-width:44ch}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.stage{position:relative;display:flex;justify-content:center;padding:20px 0}
+.phone{width:270px;background:#fff;color:#06281d;border:9px solid #ffffff55;border-radius:42px;overflow:hidden;transform:rotate(4deg);box-shadow:0 40px 90px #10b98166}
+.cover{height:170px;background:var(--g);padding:28px 20px;color:#fff;font-weight:800;font-size:1.7rem;line-height:1.15;display:flex;align-items:flex-end}
+.item{display:flex;gap:12px;align-items:center;padding:12px 16px;font-size:.85rem;font-weight:600}
+.item i{width:48px;height:48px;border-radius:14px;background:#d1fae5;font:400 1.5rem/48px sans-serif;text-align:center}
+.order{margin:10px 16px 22px;background:#06281d;color:#fff;text-align:center;padding:12px;border-radius:14px;font-weight:800;font-size:.9rem}
+.float{position:absolute;background:#fff;color:#06281d;padding:12px 16px;border-radius:16px;font-weight:800;font-size:.85rem;box-shadow:0 16px 40px #0008}
+.f1{top:60px;left:0}.f2{bottom:70px;right:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px}
+.card p,.card li{color:var(--mute)}
+.icon{font-size:2.2rem;margin-bottom:16px}
+.wide{grid-column:span 2;background:linear-gradient(135deg,#10b98155,#a3e63522)}
+.price{font-size:2.4rem;font-weight:800;margin:6px 0 14px}
+ul{list-style:none;padding:0;margin-bottom:24px}
+li::before{content:"✓ ";color:#bef264;font-weight:800}
+.card .btn{display:block;text-align:center}
+.pick{border:2px solid transparent;background:linear-gradient(#0a2b20,#0a2b20) padding-box,var(--g) border-box}
+details{max-width:720px;margin:0 auto 12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px}
+summary{font-weight:600;cursor:pointer}
+details p{color:var(--mute);margin-top:8px}
+.end{background:var(--g);border-radius:36px;padding:60px 24px;text-align:center;color:#032017}
+.end h2{margin-bottom:24px}
+.end .btn{background:#032017;color:#fff}
+footer{text-align:center;color:var(--mute);padding:36px 0}
+@media(max-width:820px){nav a:not(.btn){display:none}.hero,.grid{grid-template-columns:1fr}.wide{grid-column:auto}.hero{padding-top:52px;text-align:center}.hero p{margin-inline:auto}.row{justify-content:center}section{padding:56px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.card,details,nav,.float{backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 1px 0 #ffffff40,0 20px 50px #0005}
+.float{background:#ffffff26;color:#fff;border:1px solid #ffffff55}
+body::before,body::after{content:"";position:fixed;z-index:-1;width:22rem;height:22rem;border-radius:50%;background:#10b981;filter:blur(90px);opacity:.35;top:30%;right:-8rem}
+body::after{background:#84cc16;top:auto;bottom:-6rem;left:-8rem;right:auto}
+.tab{display:none}
+@media(max-width:820px){
+body{padding-bottom:calc(92px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+nav{top:8px;margin-top:8px;border-radius:20px}
+section{padding:36px 0;scroll-margin-top:0}
+.hero{padding-top:30px}
+h1{font-size:2.3rem}
+h2{font-size:1.45rem;text-align:left;margin-bottom:18px}
+.row .btn{width:100%}
+#layanan .grid{grid-template-columns:1fr 1fr;gap:12px}
+#layanan .card{grid-column:auto;padding:18px;border-radius:22px}
+#layanan h3{font-size:1rem}#layanan p{font-size:.82rem;margin-top:6px}
+#harga .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}
+#harga .card{flex:0 0 82%;scroll-snap-align:center}
+.btn:active,.card:active,.tab a:active{transform:scale(.97)}
+.tab{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;z-index:10;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));padding:8px;border-radius:26px;background:#0a2b20e6;border:1px solid #ffffff30;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 12px 40px #0009}
+.tab a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:18px;font-size:.72rem;font-weight:600;color:#b4d6c9}
+.tab span{font-size:1.3rem;line-height:1.3}
+.tab a.on{background:var(--g);color:#032017}
+}
+.geser{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.tpl{background:#ffffff12;border:1px solid #ffffff30;border-radius:24px;padding:10px}
+.shot{background:var(--b);color:var(--t);border-radius:16px;overflow:hidden}
+.bar{font-size:.6rem;padding:6px 12px;background:#0000001a}
+.hd{margin:10px;border-radius:12px;background:var(--a);color:#fff;text-align:center;padding:22px 8px}
+.hd span{display:block;font-size:3rem}
+.bx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 10px 14px}
+.bx i{height:52px;border-radius:10px;background:var(--a);opacity:.25}
+figcaption{display:flex;justify-content:space-between;align-items:center;padding:12px 6px 4px;font-weight:800;font-size:.9rem}
+figcaption a{background:var(--g);color:#032017;padding:6px 12px;border-radius:99px;font-size:.78rem}
+.bintang{color:#bef264;font-size:1.4rem;letter-spacing:3px}
+.ulas{border-style:dashed}.ulas p{margin:10px 0 16px}
+@media(max-width:820px){.geser{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.geser>*{flex:0 0 78%;scroll-snap-align:center}}
+.fab{position:fixed;right:16px;bottom:20px;z-index:11;background:var(--g);color:#032017;font-weight:800;padding:14px 22px;border-radius:99px;box-shadow:0 10px 30px #0008}
+nav{min-height:58px}
+@media(max-width:820px){.fab{bottom:calc(100px + env(safe-area-inset-bottom))}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><b>✦ tampilin</b><a href="#layanan">Layanan</a><a href="#template">Template</a><a href="#harga">Harga</a><a href="#tanya">Tanya jawab</a></nav>
+
+<section class="hero" id="beranda">
+<div>
+<h1>Bangun namamu, jadi pilihan pertama pelanggan</h1>
+<p>Profil, produk, promo, dan WhatsApp-mu dalam satu link. Pasang di bio, status, dan kartu nama.</p>
+<div class="row"><a class="btn wa">Konsultasi gratis</a><a class="btn ghost" href="#harga">Lihat paket</a></div>
+</div>
+<div class="stage" aria-hidden="true">
+<div class="phone">
+<div class="cover">Andi Pratama<br>Konsultan otomotif</div>
+<div class="item"><i>🚗</i><div>Daftar unit<br>Lihat harga</div></div>
+<div class="item"><i>🧮</i><div>Simulasi kredit<br>Tanya cicilan</div></div>
+<div class="item"><i>🎁</i><div>Promo bulan ini<br>Cek bonusnya</div></div>
+<div class="order">Chat Andi di WhatsApp</div>
+</div>
+<div class="float f1">🔗 Satu link</div>
+<div class="float f2">🤝 Mudah dipercaya</div>
+</div>
+</section>
+
+<section id="layanan">
+<h2>Cocok untuk berbagai bidang</h2>
+<div class="grid">
+<div class="card wide"><div class="icon">🚗</div><h3>Mobil dan motor</h3><p>Pajang unit, promo, dan ajakan tanya cicilan atau test drive.</p></div>
+<div class="card"><div class="icon">🏠</div><h3>Properti</h3><p>Daftar rumah, lokasi, dan jadwal survei.</p></div>
+<div class="card"><div class="icon">🛡️</div><h3>Asuransi</h3><p>Profil konsultan, produk, dan konsultasi.</p></div>
+<div class="card wide"><div class="icon">📦</div><h3>Produk dan jasa lainnya</h3><p>Internet rumah, alat kesehatan, perbankan, dan apa pun yang kamu tawarkan.</p></div>
+</div>
+</section>
+
+<section id="template">
+<h2>Contoh template</h2>
+<div class="geser"><figure class="tpl"><div class="shot" style="--a:#8b4a22;--b:#fff4e6;--t:#3b1f0e"><div class="bar">● ● ●</div><div class="hd"><span>🚗</span><b>Andi Pratama</b></div><div class="bx"><i></i><i></i><i></i></div></div><figcaption>Konsultan Otomotif<a class="wa" data-paket="template Konsultan Otomotif">Pakai ini</a></figcaption></figure><figure class="tpl"><div class="shot" style="--a:#d6336c;--b:#fff0f6;--t:#4a0d24"><div class="bar">● ● ●</div><div class="hd"><span>🏠</span><b>Sari Properti</b></div><div class="bx"><i></i><i></i><i></i></div></div><figcaption>Konsultan Properti<a class="wa" data-paket="template Konsultan Properti">Pakai ini</a></figcaption></figure><figure class="tpl"><div class="shot" style="--a:#1c7ed6;--b:#e7f5ff;--t:#0b2e4f"><div class="bar">● ● ●</div><div class="hd"><span>🛡️</span><b>Dewi Lestari</b></div><div class="bx"><i></i><i></i><i></i></div></div><figcaption>Konsultan Asuransi<a class="wa" data-paket="template Konsultan Asuransi">Pakai ini</a></figcaption></figure><figure class="tpl"><div class="shot" style="--a:#b08d3c;--b:#1f1a12;--t:#f8edd0"><div class="bar">● ● ●</div><div class="hd"><span>🏍️</span><b>Budi Motor</b></div><div class="bx"><i></i><i></i><i></i></div></div><figcaption>Konsultan Motor<a class="wa" data-paket="template Konsultan Motor">Pakai ini</a></figcaption></figure></div>
+</section>
+
+<section id="ulasan">
+<h2>Kata pelanggan</h2>
+<div class="geser"><div class="card ulas"><div class="bintang">☆☆☆☆☆</div><p>Tempel ulasan asli pelanggan di sini.</p><b>Nama pelanggan</b><br><small>Produk yang dibeli</small></div><div class="card ulas"><div class="bintang">☆☆☆☆☆</div><p>Tempel ulasan asli pelanggan di sini.</p><b>Nama pelanggan</b><br><small>Produk yang dibeli</small></div><div class="card ulas"><div class="bintang">☆☆☆☆☆</div><p>Tempel ulasan asli pelanggan di sini.</p><b>Nama pelanggan</b><br><small>Produk yang dibeli</small></div></div>
+</section>
+
+<section id="harga">
+<h2>Paket yang jelas</h2>
+<div class="grid">
+<div class="card"><h3>Mulai</h3><div class="price">Rp499rb</div><ul><li>1 halaman</li><li>Tombol WhatsApp</li><li>1 kali revisi</li></ul><a class="btn ghost wa" data-paket="Mulai">Pilih Mulai</a></div>
+<div class="card pick"><h3>Usaha</h3><div class="price">Rp1,2jt</div><ul><li>Sampai 5 halaman</li><li>Katalog produk dan promo</li><li>3 kali revisi</li></ul><a class="btn wa" data-paket="Usaha">Pilih Usaha</a></div>
+<div class="card"><h3>Khusus</h3><div class="price">Nego</div><ul><li>Fitur sesuai kebutuhan</li><li>Login atau pemesanan</li><li>Jadwal disepakati</li></ul><a class="btn ghost wa" data-paket="Khusus">Minta penawaran</a></div>
+</div>
+</section>
+
+<section id="tanya">
+<h2>Sering ditanyakan</h2>
+<details><summary>Berapa lama pengerjaannya?</summary><p>Tergantung paket dan kelengkapan bahan. Jadwal disepakati sebelum mulai.</p></details>
+<details><summary>Sudah termasuk domain dan hosting?</summary><p>Rinciannya kami tulis di penawaran, termasuk biaya perpanjangan.</p></details>
+<details><summary>Belum punya foto atau teks, bisa?</summary><p>Bisa. Kami bantu susun dari cerita dan produkmu.</p></details>
+</section>
+
+<div class="end"><h2>Yuk, tampilin dirimu</h2><a class="btn wa">Chat lewat WhatsApp</a></div>
+<footer>© 2026 tampilin.web.id</footer>
+</div>
+<a class="wa fab" aria-label="Chat lewat WhatsApp">💬 Chat</a>
+<div class="tab" role="navigation" aria-label="Menu bawah">
+<a href="#beranda" class="on"><span>🏠</span>Home</a>
+<a href="#template"><span>🖼️</span>Desain</a>
+<a href="#harga"><span>🏷️</span>Paket</a>
+<a href="#tanya"><span>❓</span>Tanya</a>
+</div>
+<script>
+// GANTI dengan nomor WhatsApp kamu (format 62xxx)
+let NOMOR_WA="6281234567890";
+document.querySelectorAll(".wa").forEach(a=>{
+  const p=a.dataset.paket;
+  a.href="https://wa.me/"+NOMOR_WA+"?text="+encodeURIComponent("Halo Tampilin, saya mau buat website"+(p?" paket "+p:"")+".");
+  a.target="_blank";a.rel="noopener";
+});
+const tabs=document.querySelectorAll('.tab a[href^="#"]');
+const lihat=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting)tabs.forEach(t=>t.classList.toggle("on",t.hash==="#"+e.target.id));
+}),{rootMargin:"-40% 0px -55% 0px"});
+["beranda","template","harga","tanya"].forEach(id=>lihat.observe(document.getElementById(id)));
+</script>
+<script>
+const hit=t=>navigator.sendBeacon("hit.php?t="+t);
+hit("view");
+document.querySelectorAll(".wa").forEach(a=>a.addEventListener("click",()=>hit("chat")));
+fetch("data.json",{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(d=>{
+  const set=(el,v)=>{if(el&&v)el.textContent=v};
+  set(document.querySelector("h1"),d.judul);
+  set(document.querySelector(".hero p"),d.sub);
+  document.querySelectorAll(".price").forEach((el,i)=>set(el,d["harga"+(i+1)]));
+  document.querySelectorAll(".ulas").forEach((el,i)=>{
+    set(el.querySelector("p"),d["isi"+(i+1)]);
+    set(el.querySelector("b"),d["nama"+(i+1)]);
+    set(el.querySelector("small"),d["bid"+(i+1)]);
+  });
+  if(d.wa)document.querySelectorAll(".wa").forEach(a=>a.href=a.href.replace(/wa\.me\/\d+/,"wa.me/"+d.wa.replace(/\D/g,"")));
+}).catch(()=>{});
+</script>
+</body>
+</html>
